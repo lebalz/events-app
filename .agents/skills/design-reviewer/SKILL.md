@@ -71,7 +71,7 @@ Do not reject justified complexity, and do not measure maintainability by line c
 
 ## Process
 
-Run the review in a fresh context, as the reviewer subagent, not in the context that wrote the code. The reviewer reads and reports; it does not edit files. The main agent implements the fixes.
+Run the review in a fresh context, as a subagent, not in the context that wrote the code. The subagent reads and reports; it does not edit files. The main agent implements the fixes.
 
 1. **Pick the diff.**
    - After a task that adds a new mechanism: the task's commits, all of them, not just the last edit (`git diff <commit before the task>..HEAD`).

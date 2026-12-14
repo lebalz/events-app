@@ -129,7 +129,7 @@ Review with [`design-reviewer`](.agents/skills/design-reviewer/SKILL.md) before 
 - After a task that adds a new mechanism (store, api module, async flow, socket event, error reporting or dependency), review the task's full diff. When working on several tasks in parallel, run the review once all of them are complete.
 - Before opening a pull request, always review the whole branch.
 
-Run each review in a fresh context with the reviewer subagent; it reports findings and does not edit files.
+Run each review in a fresh context with a subagent that follows the skill; it reports findings and does not edit files.
 
 1. Implement the resulting changes in the main agent, following [`code-style`](.agents/skills/code-style/SKILL.md).
 2. Rerun the validation commands and commit the changes.
@@ -153,8 +153,8 @@ Use `.env-example` and the README to configure local settings; environment varia
 
 For complex tasks, delegate independent work to subagents:
 
-- Use explorer to investigate relevant code and existing patterns (and the events-api, when the backend contract matters).
-- Use reviewer to run the [design review](#design-review) on the completed changes.
+- Use a subagent to investigate relevant code and existing patterns (and the events-api, when the backend contract matters).
+- Use a subagent with a fresh context to run the [design review](#design-review) on the completed changes.
 - The main agent implements changes and runs validation.
 - Avoid having multiple agents edit the same files.
 - Keep simple tasks in the main agent.
