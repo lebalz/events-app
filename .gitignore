@@ -28,3 +28,6 @@ bin/*/feedbacks
 .env
 
 **/*:Zone.Identifier
+
+# Claude Code skills link (see AGENTS.md)
+.claude/skills
