@@ -186,7 +186,9 @@ abstract class iStore<Model extends { id: string }, Api = ''>
             return model;
         });
         const currentModels = this.models.filter((m) => !newIds.has(m.id));
-        const removedModels = this.models.filter((m) => newIds.has(m.id));
+        // Kept models stay in use: cleaning them up would stop the validation of an event being edited.
+        const keptModels = new Set(newModels);
+        const removedModels = this.models.filter((m) => newIds.has(m.id) && !keptModels.has(m));
         const all = [...currentModels, ...newModels];
         this.models.replace(all);
         removedModels.forEach((m) => m.cleanup(false));
