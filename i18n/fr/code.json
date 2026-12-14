@@ -1250,6 +1250,42 @@
   "user.button.refresh": {
     "message": "Actualiser"
   },
+  "job.id": {
+    "message": "ID",
+    "description": "for a single job: ID of the job"
+  },
+  "job.state": {
+    "message": "État",
+    "description": "for a single job: state of the job"
+  },
+  "job.filename": {
+    "message": "Nom du fichier",
+    "description": "for a single job: name of the imported file"
+  },
+  "job.events": {
+    "message": "Évènements",
+    "description": "for a single job: number of imported events"
+  },
+  "job.syncDate": {
+    "message": "Date de synchronisation",
+    "description": "for a single job: date of the synced Untis timetable"
+  },
+  "job.createdAt": {
+    "message": "Créé le",
+    "description": "for a single job: creation date"
+  },
+  "job.updatedAt": {
+    "message": "Actualisé le",
+    "description": "for a single job: date of the last update"
+  },
+  "job.events.load": {
+    "message": "Charger",
+    "description": "for a single job: button to load the imported events"
+  },
+  "job.author": {
+    "message": "Auteur·e",
+    "description": "for a single job: user who started it"
+  },
   "job.cancel.text": {
     "message": "Annuler",
     "description": "Text of the button to cancel a job"

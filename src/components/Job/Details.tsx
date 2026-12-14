@@ -1,3 +1,4 @@
+import Translate, { translate } from '@docusaurus/Translate';
 import { JobType } from '@site/src/api/job';
 import Job, { ImportJob as ImportJobModel, SyncJob } from '@site/src/models/Job';
 import CodeBlock from '@theme/CodeBlock';
@@ -17,15 +18,37 @@ const Details = observer((props: Props) => {
         <div>
             <div>
                 <DefinitionList>
-                    <dt>Id</dt>
+                    <dt>
+                        <Translate id="job.id" description="for a single job: ID of the job">
+                            ID
+                        </Translate>
+                    </dt>
                     <dd>{job.id}</dd>
-                    <dt>State</dt>
+                    <dt>
+                        <Translate id="job.state" description="for a single job: state of the job">
+                            Status
+                        </Translate>
+                    </dt>
                     <dd>{job.state}</dd>
                     {job.type === JobType.IMPORT && (
                         <>
-                            <dt>Filename</dt>
+                            <dt>
+                                <Translate
+                                    id="job.filename"
+                                    description="for a single job: name of the imported file"
+                                >
+                                    Dateiname
+                                </Translate>
+                            </dt>
                             <dd>{(job as ImportJobModel).filename}</dd>
-                            <dt>Events</dt>
+                            <dt>
+                                <Translate
+                                    id="job.events"
+                                    description="for a single job: number of imported events"
+                                >
+                                    Termine
+                                </Translate>
+                            </dt>
                             <dd>
                                 {(job as ImportJobModel).fullyLoaded ? (
                                     <Badge
@@ -34,7 +57,12 @@ const Details = observer((props: Props) => {
                                     />
                                 ) : (
                                     <Button
-                                        text="Laden"
+                                        text={translate({
+                                            id: 'job.events.load',
+                                            message: 'Laden',
+                                            description:
+                                                'for a single job: button to load the imported events'
+                                        })}
                                         onClick={() => (job as ImportJobModel).loadEvents()}
                                         color="primary"
                                     />
@@ -44,13 +72,37 @@ const Details = observer((props: Props) => {
                     )}
                     {job.type === JobType.SYNC_UNTIS && (
                         <>
-                            <dt>Sync Date</dt>
+                            <dt>
+                                <Translate
+                                    id="job.syncDate"
+                                    description="for a single job: date of the synced Untis timetable"
+                                >
+                                    Sync-Datum
+                                </Translate>
+                            </dt>
                             <dd>{(job as SyncJob).fSyncDate}</dd>
+                            <dt>
+                                <Translate
+                                    id="job.author"
+                                    description="for a single job: user who started it"
+                                >
+                                    Autor:in
+                                </Translate>
+                            </dt>
+                            <dd>{job.user?.displayName ?? '-'}</dd>
                         </>
                     )}
-                    <dt>Created At</dt>
+                    <dt>
+                        <Translate id="job.createdAt" description="for a single job: creation date">
+                            Erstellt am
+                        </Translate>
+                    </dt>
                     <dd>{job.createdAt.toLocaleString()}</dd>
-                    <dt>Updated At</dt>
+                    <dt>
+                        <Translate id="job.updatedAt" description="for a single job: date of the last update">
+                            Aktualisiert am
+                        </Translate>
+                    </dt>
                     <dd>{job.updatedAt.toLocaleString()}</dd>
                 </DefinitionList>
             </div>
