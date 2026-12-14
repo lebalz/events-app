@@ -25,14 +25,15 @@ Some content
         `;
         const result = await process(input);
         expect(result).toMatchInlineSnapshot(`
-        "import { mdiRobot } from '@mdi/js';
+          "import { mdiRobot } from '@mdi/js';
 
-        import Icon from '@mdi/react';
+          import Icon from '@mdi/react';
 
-        # Details element example
+          # Details element example
 
-        Hello <Icon path={mdiRobot} size={1.5} className="mdi-icon" /> world!
-        "`);
+          Hello <Icon path={mdiRobot} size={1.5} className="mdi-icon" /> world!
+          "
+        `);
     });
 
     it('can convert mdi with props', async () => {
@@ -41,14 +42,15 @@ Some content
         `;
         const result = await process(input);
         expect(result).toMatchInlineSnapshot(`
-        "import { mdiRobot } from '@mdi/js';
+          "import { mdiRobot } from '@mdi/js';
 
-        import Icon from '@mdi/react';
+          import Icon from '@mdi/react';
 
-        # Details element example
+          # Details element example
 
-        Hello <Icon path={mdiRobot} color="teal" size="20em" className="mdi-icon" /> world!
-        "`);
+          Hello <Icon path={mdiRobot} color="teal" size="20em" className="mdi-icon" /> world!
+          "
+        `);
     });
 
     it('does not reimport modules', async () => {
@@ -59,13 +61,14 @@ Some content
         `;
         const result = await process(input);
         expect(result).toMatchInlineSnapshot(`
-        "import { mdiRobot } from '@mdi/js';
-        import Icon from '@mdi/react';
-        
-        # Details element example
+          "import { mdiRobot } from '@mdi/js';
+          import Icon from '@mdi/react';
 
-        Hello <Icon path={mdiRobot} size={1.5} className="mdi-icon" /> world!
-        "`);
+          # Details element example
+
+          Hello <Icon path={mdiRobot} size={1.5} className="mdi-icon" /> world!
+          "
+        `);
     });
 
     it('handels numbers correct', async () => {
