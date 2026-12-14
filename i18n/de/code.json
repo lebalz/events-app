@@ -504,6 +504,38 @@
     "message": "Sync Untis",
     "description": "Text of the button to sync Untis"
   },
+  "job.id": {
+    "message": "ID",
+    "description": "for a single job: ID of the job"
+  },
+  "job.state": {
+    "message": "Status",
+    "description": "for a single job: state of the job"
+  },
+  "job.filename": {
+    "message": "Dateiname",
+    "description": "for a single job: name of the imported file"
+  },
+  "job.events": {
+    "message": "Termine",
+    "description": "for a single job: number of imported events"
+  },
+  "job.syncDate": {
+    "message": "Sync-Datum",
+    "description": "for a single job: date of the synced Untis timetable"
+  },
+  "job.createdAt": {
+    "message": "Erstellt am",
+    "description": "for a single job: creation date"
+  },
+  "job.updatedAt": {
+    "message": "Aktualisiert am",
+    "description": "for a single job: date of the last update"
+  },
+  "job.events.load": {
+    "message": "Laden",
+    "description": "for a single job: button to load the imported events"
+  },
   "job.author": {
     "message": "Autor:in",
     "description": "for a single job: user who started it"
