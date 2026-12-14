@@ -101,12 +101,11 @@ export function updateDOMColors({ shades, baseColor, background }: ColorState, i
         item.href?.match(/styles(?:\.[\da-f]+)?\.css/)
     )!;
     const rules = Array.from(styleSheet.cssRules) as CSSStyleRule[];
-    // The rule that looks the most like definition for custom theme colors
+    // Our previous override: unlike the theme rule in custom.scss, it sets the background color
     const ruleToDelete = rules.findIndex(
         (rule) =>
             rule.selectorText === (isDarkTheme ? '[data-theme="dark"]' : '[data-theme="light"]') &&
-            Array.from(rule.style).includes('--ifm-color-primary') &&
-            rule.style.length < 10
+            Array.from(rule.style).includes('--ifm-background-color')
     );
     if (ruleToDelete >= 0) {
         styleSheet.deleteRule(ruleToDelete);
@@ -117,5 +116,6 @@ export function updateDOMColors({ shades, baseColor, background }: ColorState, i
       .join('\n')}
   --ifm-background-color: ${background};
 }`;
-    styleSheet.insertRule(overrideStyle, styleSheet.cssRules.length - 1);
+    // The sheet has no rules when styles.css failed to load (e.g. a 404 after a deployment)
+    styleSheet.insertRule(overrideStyle, styleSheet.cssRules.length);
 }
