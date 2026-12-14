@@ -504,6 +504,10 @@
     "message": "Sync Untis",
     "description": "Text of the button to sync Untis"
   },
+  "job.author": {
+    "message": "Autor:in",
+    "description": "for a single job: user who started it"
+  },
   "job.cancel.text": {
     "message": "Cancel",
     "description": "Text of the button to cancel a job"

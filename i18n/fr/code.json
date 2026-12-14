@@ -1250,6 +1250,10 @@
   "user.button.refresh": {
     "message": "Actualiser"
   },
+  "job.author": {
+    "message": "Auteur·e",
+    "description": "for a single job: user who started it"
+  },
   "job.cancel.text": {
     "message": "Annuler",
     "description": "Text of the button to cancel a job"

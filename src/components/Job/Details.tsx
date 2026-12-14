@@ -1,3 +1,4 @@
+import Translate from '@docusaurus/Translate';
 import { JobType } from '@site/src/api/job';
 import Job, { ImportJob as ImportJobModel, SyncJob } from '@site/src/models/Job';
 import CodeBlock from '@theme/CodeBlock';
@@ -46,6 +47,15 @@ const Details = observer((props: Props) => {
                         <>
                             <dt>Sync Date</dt>
                             <dd>{(job as SyncJob).fSyncDate}</dd>
+                            <dt>
+                                <Translate
+                                    id="job.author"
+                                    description="for a single job: user who started it"
+                                >
+                                    Autor:in
+                                </Translate>
+                            </dt>
+                            <dd>{job.user?.displayName ?? '-'}</dd>
                         </>
                     )}
                     <dt>Created At</dt>
