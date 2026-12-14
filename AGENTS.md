@@ -137,7 +137,19 @@ Run each review in a fresh context with a subagent that follows the skill; it re
 
 ## Testing Guidelines
 
-Use tests only for remark plugins (`src/plugins/remark-*/tests/`) and pure helper functions without React or store dependencies (e.g. `src/models/helpers/`). No tests for components, hooks, or stores. Add a regression test with every bug fix in tested code. Use Vitest with descriptive `describe` and `it` blocks. Name tests `*.test.ts` under the relevant module's `tests/` directory. Plugin tests commonly use inline snapshots; review snapshot changes for intended output differences. No coverage threshold is configured.
+Only add a test if it adds real value: it must protect behavior that could plausibly break, and most senior developers would agree that it is worth maintaining. When in doubt, leave it out, also for bug fixes. Skip tests that restate the implementation, check trivial getters or library behavior, or mostly exercise mocks.
+
+Tests are allowed for:
+
+- remark plugins (`src/plugins/remark-*/tests/`)
+- pure helper functions (e.g. `src/models/helpers/`)
+- models and stores (`src/models/`, `src/stores/`), for non-trivial logic such as permissions, filters, date conversion or merging out-of-order records
+
+Do not test React components or hooks. If a component contains logic worth testing, move it to a model, store or helper first.
+
+Use Vitest with descriptive `describe` and `it` blocks. Name tests `*.test.ts` under the relevant module's `tests/` directory. Plugin tests commonly use inline snapshots; review snapshot changes for intended output differences. No coverage threshold is configured.
+
+There are no model or store tests yet, and `vitest.config.ts` does not support them: it neither compiles decorators nor resolves `@site`, `@docusaurus/*` and `@generated/*` imports. Extend it together with the first such test and remove this note.
 
 ## Commit & Pull Request Guidelines
 
