@@ -117,5 +117,6 @@ export function updateDOMColors({ shades, baseColor, background }: ColorState, i
       .join('\n')}
   --ifm-background-color: ${background};
 }`;
-    styleSheet.insertRule(overrideStyle, styleSheet.cssRules.length - 1);
+    // The sheet has no rules when styles.css failed to load (e.g. a 404 after a deployment)
+    styleSheet.insertRule(overrideStyle, styleSheet.cssRules.length);
 }
